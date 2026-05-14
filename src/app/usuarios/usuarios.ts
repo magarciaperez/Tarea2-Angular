@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { UsuariosServicio } from '../usuarios-servicio';
 
 @Component({
   selector: 'app-usuarios',
@@ -7,5 +8,14 @@ import { Component } from '@angular/core';
   styleUrl: './usuarios.scss'
 })
 export class Usuarios {
-  constructor() {}
+  usuarios: any[] = [];
+
+  constructor(private usuariosServicio: UsuariosServicio) {}
+
+  cargarUsuarios(): void {
+    this.usuariosServicio.getUsuarios().subscribe({
+      next: (data) => this.usuarios = data,
+      error: (err) => console.error('Error al cargar usuarios:', err)
+    });
+  }
 }
