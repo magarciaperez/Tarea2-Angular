@@ -1,3 +1,4 @@
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -10,6 +11,7 @@ import { Main } from './main/main';
 import { ListadoProductos } from './main/listado-productos/listado-productos';
 import { CarritoCompra } from './main/carrito-compra/carrito-compra';
 import { AdminProductos } from './admin-productos/admin-productos';
+import { Usuarios } from './usuarios/usuarios';
 
 @NgModule({
   declarations: [
@@ -18,14 +20,17 @@ import { AdminProductos } from './admin-productos/admin-productos';
     Main,
     ListadoProductos,
     CarritoCompra,
-    AdminProductos
+    AdminProductos,
+    Usuarios
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     ReactiveFormsModule
   ],
-  providers: [],
+  providers: [
+    provideHttpClient(withFetch())
+],
   bootstrap: [App]
 })
 export class AppModule { }
